@@ -14,13 +14,6 @@ settings:
     CODE_STYLE: swift
 
 # ---------------------------------------------------------------- packages
-packages:
-  # Argon2id for cross-platform backup encryption (Rust/C wrapper).
-  # Pin the exact revision in production; verify against the test vectors
-  # in test-data/backups/.
-  Argon2:
-    url: https://github.com/philip-bui/argon2-swift
-    from: 1.0.0
 
 # ---------------------------------------------------------------- app target
 targets:
@@ -39,8 +32,6 @@ targets:
         buildPhase: resources
       - path: Resources/AppIcons
         buildPhase: resources
-    dependencies:
-      - package: Argon2
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: day.ripple.app
