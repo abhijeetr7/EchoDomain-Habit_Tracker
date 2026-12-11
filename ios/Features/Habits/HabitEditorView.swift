@@ -37,58 +37,8 @@ struct HabitEditorView: View {
                 nameAndIconSection
                 appearanceSection
 
-                Section("Goal") {
-                    Picker("Goal", selection: $goalType) {
-                        ForEach(GoalType.allCases, id: \.self) { Text($0.rawValue.capitalized).tag($0.rawValue) }
-                    }
-                    if goalType != GoalType.none.rawValue {
-                        Picker("Type", selection: $goalKind) {
-                            Text("Check-in").tag(HabitGoalKind.check.rawValue)
-                            Text("Amount").tag(HabitGoalKind.amount.rawValue)
-                            Text("Avoid").tag(HabitGoalKind.avoid.rawValue)
-                        }
-                        if goalKind == HabitGoalKind.amount.rawValue {
-                            TextField("Daily target", text: $targetText)
-                                .keyboardType(.decimalPad)
-                            TextField("Unit (pages, glasses, minutes…)", text: $unit)
-                        }
-                    }
-                }
-
-                Section("Schedule") {
-                    ForEach(1...7, id: \.self) { weekday in
-                        Toggle(
-                            Calendar.current.veryShortWeekdaySymbols[weekday - 1],
-                            isOn: Binding(
-                                get: { weekdays.contains(weekday) },
-                                set: { on in
-                                    if on { weekdays.insert(weekday) } else { weekdays.remove(weekday) }
-                                }
-                            )
-                        )
-                    }
-                }
-
-                Section("Rest days (never break streaks)") {
-                    ForEach(1...7, id: \.self) { weekday in
-                        Toggle(
-                            Calendar.current.veryShortWeekdaySymbols[weekday - 1],
-                            isOn: Binding(
-                                get: { restDays.contains(weekday) },
-                                set: { on in
-                                    if on { restDays.insert(weekday) } else { restDays.remove(weekday) }
-                                }
-                            )
-                        )
-                    }
-                }
-
-                Section("Reminder (optional, local only)") {
-                    Toggle("Remind me", isOn: $reminderEnabled)
-                    if reminderEnabled {
-                        DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
-                    }
-                }
+                goalSection
+                scheduleSections
             }
             .navigationTitle(habit == nil ? "New habit" : "Edit habit")
             .toolbar {
@@ -101,6 +51,65 @@ struct HabitEditorView: View {
 
     private var iconChoices: [String] {
         ["⭐", "📖", "💧", "🏃", "🧘", "💪", "😴", "🥗", "✍️", "🎸", "🧠", "💰", "🌿", "☀️", "🚫", "🦷"]
+    }
+
+    @ViewBuilder
+    private var goalSection: some View {
+        Section("Goal") {
+            Picker("Goal", selection: $goalType) {
+                ForEach(GoalType.allCases, id: \.self) { Text($0.rawValue.capitalized).tag($0.rawValue) }
+            }
+            if goalType != GoalType.none.rawValue {
+                Picker("Type", selection: $goalKind) {
+                    Text("Check-in").tag(HabitGoalKind.check.rawValue)
+                    Text("Amount").tag(HabitGoalKind.amount.rawValue)
+                    Text("Avoid").tag(HabitGoalKind.avoid.rawValue)
+                }
+                if goalKind == HabitGoalKind.amount.rawValue {
+                    TextField("Daily target", text: $targetText)
+                        .keyboardType(.decimalPad)
+                    TextField("Unit (pages, glasses, minutes…)", text: $unit)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var scheduleSections: some View {
+        Section("Schedule") {
+            ForEach(1...7, id: \.self) { weekday in
+                Toggle(
+                    Calendar.current.veryShortWeekdaySymbols[weekday - 1],
+                    isOn: Binding(
+                        get: { weekdays.contains(weekday) },
+                        set: { on in
+                            if on { weekdays.insert(weekday) } else { weekdays.remove(weekday) }
+                        }
+                    )
+                )
+            }
+        }
+
+        Section("Rest days (never break streaks)") {
+            ForEach(1...7, id: \.self) { weekday in
+                Toggle(
+                    Calendar.current.veryShortWeekdaySymbols[weekday - 1],
+                    isOn: Binding(
+                        get: { restDays.contains(weekday) },
+                        set: { on in
+                            if on { restDays.insert(weekday) } else { restDays.remove(weekday) }
+                        }
+                    )
+                )
+            }
+        }
+
+        Section("Reminder (optional, local only)") {
+            Toggle("Remind me", isOn: $reminderEnabled)
+            if reminderEnabled {
+                DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+            }
+        }
     }
 
     @ViewBuilder
@@ -138,10 +147,10 @@ struct HabitEditorView: View {
         Section("Appearance — all 24 colors, 22 styles unlocked") {
             colorGrid
             Picker("Card style", selection: $cardStyle) {
-                ForEach(RippleCatalog.CardStyle.animated) { style in
+                ForEach(RippleCatalog.CardStyle.animated, id: \.self) { style in
                     Text("\(style.rawValue) ✨").tag(style.rawValue)
                 }
-                ForEach(RippleCatalog.CardStyle.classic) { style in
+                ForEach(RippleCatalog.CardStyle.classic, id: \.self) { style in
                     Text(style.rawValue).tag(style.rawValue)
                 }
             }

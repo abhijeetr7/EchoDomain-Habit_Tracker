@@ -99,16 +99,20 @@ struct DayEditorSheet: View {
                     Section("Day total") {
                         Text("\(Int(container.deps.goals.dayTotal(logs: habit.logs, on: dayKey))) \(habit.unit ?? "")")
                             .font(appFont.font(24, weight: .bold))
-                        Stepper("Add \(Int(habit.dailyTarget ?? 1)) \(habit.unit ?? "units")") {
-                            try? container.deps.logging.checkIn(
-                                habit: habit,
-                                amount: habit.dailyTarget ?? 1,
-                                on: DayKey.date(from: dayKey, calendar: .current) ?? Date(),
-                                note: "Historical correction",
-                                context: context
-                            )
-                            reload()
-                        }
+                        Stepper(
+                            "Add \(Int(habit.dailyTarget ?? 1)) \(habit.unit ?? "units")",
+                            onIncrement: {
+                                try? container.deps.logging.checkIn(
+                                    habit: habit,
+                                    amount: habit.dailyTarget ?? 1,
+                                    on: DayKey.date(from: dayKey, calendar: .current) ?? Date(),
+                                    note: "Historical correction",
+                                    context: context
+                                )
+                                reload()
+                            },
+                            onDecrement: {}
+                        )
                     }
                 } else {
                     Section {
