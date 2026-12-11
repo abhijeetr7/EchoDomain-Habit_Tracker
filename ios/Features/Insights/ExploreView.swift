@@ -282,7 +282,7 @@ public struct ChallengesScreen: View {
 
     public var body: some View {
         List {
-            ForEach(RippleCatalog.challenges) { challenge in
+            ForEach(RippleCatalog.challenges, id: \.code) { challenge in
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
                         Text(challenge.habitTemplate.icon)

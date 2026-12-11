@@ -310,7 +310,7 @@ public extension ChallengeRecord {
             colorKey: habitTemplate.color,
             cardStyle: habitTemplate.cardStyle,
             goal: .init(
-                goalType: GoalType(habitTemplate.goal?.goalType ?? "daily"),
+                goalType: GoalType(rawValue: habitTemplate.goal?.goalType ?? "daily") ?? .daily,
                 target: habitTemplate.goal?.target ?? 1,
                 unit: habitTemplate.goal?.unit ?? ""
             ),

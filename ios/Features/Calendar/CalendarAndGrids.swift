@@ -43,11 +43,11 @@ public struct ContributionGridView: View {
         let color = RippleCatalog.CardColor(rawValue: habit.colorKey)?.color ?? palette.accent
         let future = dayKey > DayKey.from(Date(), calendar: .current)
 
-        RoundedRectangle(cornerRadius: 4)
+        return RoundedRectangle(cornerRadius: 4)
             .fill(future ? Color.clear : (satisfied ? color : palette.separator))
             .frame(width: 14, height: 14)
             .overlay(
-                RoundedRectangle(cornerRadius: 4)
+                return RoundedRectangle(cornerRadius: 4)
                     .strokeBorder(isToday ? palette.text : Color.clear, lineWidth: 1.2)
             )
             .onTapGesture {

@@ -210,3 +210,48 @@ public enum CardStyleRendererFactory {
         )
     }
 }
+
+
+// MARK: - SwiftUI Environment Key for AppFont
+
+private struct AppFontKey: EnvironmentKey {
+    static let defaultValue: AppFont = .System
+}
+
+public extension EnvironmentValues {
+    var appFont: AppFont {
+        get { self[AppFontKey.self] }
+        set { self[AppFontKey.self] = newValue }
+    }
+}
+
+public struct CardStyleContainer: View {
+    public let style: RippleCatalog.CardStyle
+    public let progress: Double
+    public let color: Color
+    public let isComplete: Bool
+    public let reduceMotion: Bool
+
+    public init(
+        style: RippleCatalog.CardStyle,
+        progress: Double,
+        color: Color,
+        isComplete: Bool,
+        reduceMotion: Bool
+    ) {
+        self.style = style
+        self.progress = progress
+        self.color = color
+        self.isComplete = isComplete
+        self.reduceMotion = reduceMotion
+    }
+
+    public var body: some View {
+        RoundedRectangle(cornerRadius: RippleRadius.card, style: .continuous)
+            .fill(color.opacity(isComplete ? 0.24 : 0.12))
+            .overlay(
+                RoundedRectangle(cornerRadius: RippleRadius.card, style: .continuous)
+                    .strokeBorder(color.opacity(isComplete ? 0.65 : 0.28), lineWidth: 1.5)
+            )
+    }
+}

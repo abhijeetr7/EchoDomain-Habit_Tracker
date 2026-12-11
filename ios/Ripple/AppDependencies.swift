@@ -191,18 +191,17 @@ public final class RippleStore: ObservableObject {
         for h in activeHabits() { habitsById[h.id] = h }
 
         for stack in stacks {
-            let items = ((try? deps.mainContext.fetch(
-                let targetStackId = stack.id
-                let fd = FetchDescriptor<HabitStackItem>(
-                    predicate: #Predicate<HabitStackItem> { $0.stackId == targetStackId }
-                )
-            )) ?? []).sorted { $0.position < $1.position }
+            let targetStackId = stack.id
+            let fd = FetchDescriptor<HabitStackItem>(
+                predicate: #Predicate<HabitStackItem> { $0.stackId == targetStackId }
+            )
+            let items = ((try? deps.mainContext.fetch(fd)) ?? []).sorted { $0.position < $1.position }
 
             guard items.contains(where: { $0.habitId == habit.id }) else { continue }
             let steps = deps.stacking.upNext(
                 stack: stack, items: items, habitsById: habitsById, todayKey: todayKey
             )
-            upNextBanner = steps.first { $0.state == .upNext && $0.habitId != habit.id }
+            upNextBanner = steps.first { !$0.isDone && $0.habitId != habit.id }
             if upNextBanner != nil { return }
         }
     }

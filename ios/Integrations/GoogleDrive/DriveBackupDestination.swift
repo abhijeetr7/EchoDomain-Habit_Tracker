@@ -76,7 +76,7 @@ public final class KeychainTokenStore: TokenStore {
               let data = out as? Data,
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let token = json["token"] as? String
-        else { return nil as (id: String, createdAt: Date, sizeBytes: Int)? }
+        else { return nil }
         return token
     }
 
@@ -109,7 +109,7 @@ public final class DriveBackupDestination: BackupDestination {
     }
 
     private var authHeader: [String: String]? {
-        guard let token = tokenStore.accessToken() else { return nil as (id: String, createdAt: Date, sizeBytes: Int)? }
+        guard let token = tokenStore.accessToken() else { return nil }
         return ["Authorization": "Bearer \(token)"]
     }
 

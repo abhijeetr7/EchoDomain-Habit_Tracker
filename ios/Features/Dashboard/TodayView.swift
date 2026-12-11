@@ -47,7 +47,7 @@ public struct TodayView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text("Small actions make a difference.")
-                .font(container.settings.font(15, weight: .medium))
+                .font(container.settings.font.font(15, weight: .medium))
                 .foregroundStyle(palette.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -123,11 +123,11 @@ public struct TodayView: View {
         } header: {
             HStack {
                 Text("Today's habits")
-                    .font(container.settings.font(17, weight: .semibold))
+                    .font(container.settings.font.font(17, weight: .semibold))
                     .foregroundStyle(palette.text)
                 Spacer()
                 Button("View all") { store.selectedTab = .habits }
-                    .font(container.settings.font(14, weight: .medium))
+                    .font(container.settings.font.font(14, weight: .medium))
                     .foregroundStyle(palette.accent)
             }
         }
@@ -138,7 +138,7 @@ public struct TodayView: View {
     private var quickMoodRow: some View {
         VStack(alignment: .leading, spacing: RippleSpacing.s) {
             Text("How did today feel?")
-                .font(container.settings.font(14, weight: .semibold))
+                .font(container.settings.font.font(14, weight: .semibold))
                 .foregroundStyle(palette.textSecondary)
 
             HStack(spacing: RippleSpacing.m) {
@@ -324,7 +324,7 @@ struct HabitCardView: View {
         .onAppear { isComplete = progress.isComplete }
     }
 
-    private var todayProgress: GoalEngine.Progress {
+    private var todayProgress: (done: Int, total: Int) {
         container.deps.goals.progress(
             habit: habit, goalType: .daily, logs: habit.logs
         )
