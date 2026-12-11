@@ -13,20 +13,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Validate repository structure
+        run: python3 scripts/validate_repo.py
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
-      - name: Generate Xcode Project from project.yml
-        run: xcodegen generate
+      - name: Generate Xcode Project from ios/project.yml
+        run: xcodegen generate --spec ios/project.yml
 
       - name: Build Unsigned Archive
         run: |
-          # Replace "EchoDomain" below with the exact scheme name defined in your project.yml
           xcodebuild clean archive \
-            -project *.xcodeproj \
-            -scheme "EchoDomain" \
+            -project ios/Ripple.xcodeproj \
+            -scheme "Ripple-SoftFocus" \
             -configuration Release \
-            -archivePath build/EchoDomain.xcarchive \
+            -archivePath build/Ripple.xcarchive \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             CODE_SIGN_IDENTITY="" \
@@ -36,7 +38,7 @@ jobs:
       - name: Package .app into Unsigned .ipa
         run: |
           mkdir -p Payload
-          cp -R build/EchoDomain.xcarchive/Products/Applications/*.app Payload/
+          cp -R build/Ripple.xcarchive/Products/Applications/*.app Payload/
           zip -qr -X EchoDomain-unsigned.ipa Payload
           rm -rf Payload build
 
