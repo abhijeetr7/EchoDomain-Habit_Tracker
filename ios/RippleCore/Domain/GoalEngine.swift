@@ -177,3 +177,10 @@ public final class ConsistencyEngine {
         return eligible == 0 ? 0 : Double(done) / Double(eligible) * 100
     }
 }
+
+public extension GoalProgress {
+    var fraction: Double {
+        guard target > 0 else { return isComplete ? 1.0 : 0.0 }
+        return min(max(value / target, 0.0), 1.0)
+    }
+}
