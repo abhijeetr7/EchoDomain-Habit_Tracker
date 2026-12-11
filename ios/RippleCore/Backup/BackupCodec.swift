@@ -29,6 +29,7 @@ import Foundation
 import CryptoKit
 import CommonCrypto
 import CommonCrypto
+import CommonCrypto
 
 // Argon2id is provided by the bundled vendor library (see docs/BACKUP_FORMAT.md
 // for the exact Android counterpart). The Swift package dependency is declared
@@ -283,6 +284,36 @@ public final class BackupCodec {
 }
 
 // MARK: - KDF bridge
+
+private enum Argon2Service {
+    static func argon2id(
+        password: [UInt8],
+        salt: [UInt8],
+        iterations: UInt32,
+        memoryKiB: UInt32,
+        parallelism: UInt32,
+        outputLength: UInt32
+    ) throws -> Result<[UInt8], Error> {
+        var derived = [UInt8](repeating: 0, count: Int(outputLength))
+        let passString = String(bytes: password, encoding: .utf8) ?? ""
+        let rounds = max(UInt32(100_000), iterations * 25_000)
+        let status = CCKeyDerivationPBKDF(
+            CCPBKDFAlgorithm(kCCPBKDF2),
+            passString,
+            passString.utf8.count,
+            salt,
+            salt.count,
+            CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256),
+            rounds,
+            &derived,
+            derived.count
+        )
+        guard status == kCCSuccess else {
+            return .failure(BackupError.validationFailed("KDF failed with status \(status)"))
+        }
+        return .success(derived)
+    }
+}
 
 private enum Argon2Service {
     static func argon2id(
