@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "total": 9,
+  "themes": [
+    {
+      "name": "Still Water",
+      "description": "Deep water gradient with a single ripple ring",
+      "background": "#0E2A33",
+      "accent": "#2DD4BF"
+    },
+    {
+      "name": "Ink",
+      "description": "Solid ink black with thin white rules",
+      "background": "#0A0A0F",
+      "accent": "#E7E7EF"
+    },
+    {
+      "name": "Moonlit",
+      "description": "Muted indigo with moon glow",
+      "background": "#141428",
+      "accent": "#8B93F8"
+    },
+    {
+      "name": "Grove",
+      "description": "Forest green with fern silhouette",
+      "background": "#0E2417",
+      "accent": "#4ADE80"
+    },
+    {
+      "name": "Dawn",
+      "description": "Warm rising-sun wash",
+      "background": "#331A0E",
+      "accent": "#FDBA74"
+    },
+    {
+      "name": "Zen",
+      "description": "Raked-sand minimal",
+      "background": "#2A241C",
+      "accent": "#D4A373"
+    },
+    {
+      "name": "Stone",
+      "description": "Cold stone grey, no ornament",
+      "background": "#1C1F24",
+      "accent": "#94A3B8"
+    },
+    {
+      "name": "Blossom",
+      "description": "Soft pink with falling petals",
+      "background": "#2A1420",
+      "accent": "#F9A8D4"
+    },
+    {
+      "name": "Night Sky",
+      "description": "Stars on deep navy",
+      "background": "#0A0F1E",
+      "accent": "#93C5FD"
+    }
+  ]
+}

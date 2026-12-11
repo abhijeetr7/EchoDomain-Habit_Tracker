@@ -1,0 +1,887 @@
+{
+  "version": 1,
+  "total": 86,
+  "tiers": [
+    "Bronze",
+    "Silver",
+    "Gold",
+    "Platinum",
+    "Diamond"
+  ],
+  "families": [
+    "First Steps",
+    "Daily Consistency",
+    "Streak Milestones",
+    "Weekly Challenges",
+    "Monthly Challenges",
+    "Habit Collection",
+    "Early Bird",
+    "Night Owl",
+    "Focus Sessions",
+    "Goal Completion",
+    "Mood Tracking",
+    "Comeback Milestones"
+  ],
+  "achievements": [
+    {
+      "code": "FS_FIRST_CHECKIN",
+      "family": "First Steps",
+      "tier": "Bronze",
+      "name": "First Ripple",
+      "description": "Complete your very first check-in.",
+      "threshold": 1,
+      "unit": "check-ins",
+      "icon": "🌊"
+    },
+    {
+      "code": "FS_FIRST_HABIT",
+      "family": "First Steps",
+      "tier": "Bronze",
+      "name": "Seed Planted",
+      "description": "Create your first habit.",
+      "threshold": 1,
+      "unit": "habits",
+      "icon": "🌱"
+    },
+    {
+      "code": "FS_THREE_HABITS",
+      "family": "First Steps",
+      "tier": "Bronze",
+      "name": "Small Grove",
+      "description": "Create three habits.",
+      "threshold": 3,
+      "unit": "habits",
+      "icon": "🌿"
+    },
+    {
+      "code": "FS_FIRST_WEEK",
+      "family": "First Steps",
+      "tier": "Bronze",
+      "name": "First Week",
+      "description": "Reach a 7-day streak on any habit.",
+      "threshold": 7,
+      "unit": "days",
+      "icon": "📅"
+    },
+    {
+      "code": "FS_FIRST_UNDO",
+      "family": "First Steps",
+      "tier": "Bronze",
+      "name": "Second Thoughts",
+      "description": "Undo a check-in — mistakes are allowed.",
+      "threshold": 1,
+      "unit": "undos",
+      "icon": "↩️"
+    },
+    {
+      "code": "FS_FIRST_MOOD",
+      "family": "First Steps",
+      "tier": "Bronze",
+      "name": "How It Felt",
+      "description": "Attach a mood to a check-in.",
+      "threshold": 1,
+      "unit": "moods",
+      "icon": "😊"
+    },
+    {
+      "code": "FS_FIRST_FREEZE",
+      "family": "First Steps",
+      "tier": "Silver",
+      "name": "Frost Guard",
+      "description": "Earn your first Streak Freeze.",
+      "threshold": 1,
+      "unit": "freezes",
+      "icon": "🧊"
+    },
+    {
+      "code": "DC_PERFECT_10",
+      "family": "Daily Consistency",
+      "tier": "Bronze",
+      "name": "Perfect Days 10",
+      "description": "Complete 10 perfect days across all scheduled habits.",
+      "threshold": 10,
+      "unit": "perfect days",
+      "icon": "✅"
+    },
+    {
+      "code": "DC_PERFECT_25",
+      "family": "Daily Consistency",
+      "tier": "Bronze",
+      "name": "Perfect Days 25",
+      "description": "Complete 25 perfect days across all scheduled habits.",
+      "threshold": 25,
+      "unit": "perfect days",
+      "icon": "✅"
+    },
+    {
+      "code": "DC_PERFECT_50",
+      "family": "Daily Consistency",
+      "tier": "Silver",
+      "name": "Perfect Days 50",
+      "description": "Complete 50 perfect days across all scheduled habits.",
+      "threshold": 50,
+      "unit": "perfect days",
+      "icon": "✅"
+    },
+    {
+      "code": "DC_PERFECT_75",
+      "family": "Daily Consistency",
+      "tier": "Silver",
+      "name": "Perfect Days 75",
+      "description": "Complete 75 perfect days across all scheduled habits.",
+      "threshold": 75,
+      "unit": "perfect days",
+      "icon": "✅"
+    },
+    {
+      "code": "DC_PERFECT_100",
+      "family": "Daily Consistency",
+      "tier": "Gold",
+      "name": "Perfect Days 100",
+      "description": "Complete 100 perfect days across all scheduled habits.",
+      "threshold": 100,
+      "unit": "perfect days",
+      "icon": "✅"
+    },
+    {
+      "code": "DC_PERFECT_150",
+      "family": "Daily Consistency",
+      "tier": "Gold",
+      "name": "Perfect Days 150",
+      "description": "Complete 150 perfect days across all scheduled habits.",
+      "threshold": 150,
+      "unit": "perfect days",
+      "icon": "✅"
+    },
+    {
+      "code": "DC_PERFECT_200",
+      "family": "Daily Consistency",
+      "tier": "Platinum",
+      "name": "Perfect Days 200",
+      "description": "Complete 200 perfect days across all scheduled habits.",
+      "threshold": 200,
+      "unit": "perfect days",
+      "icon": "✅"
+    },
+    {
+      "code": "DC_PERFECT_300",
+      "family": "Daily Consistency",
+      "tier": "Platinum",
+      "name": "Perfect Days 300",
+      "description": "Complete 300 perfect days across all scheduled habits.",
+      "threshold": 300,
+      "unit": "perfect days",
+      "icon": "✅"
+    },
+    {
+      "code": "DC_PERFECT_365",
+      "family": "Daily Consistency",
+      "tier": "Diamond",
+      "name": "Perfect Days 365",
+      "description": "Complete 365 perfect days across all scheduled habits.",
+      "threshold": 365,
+      "unit": "perfect days",
+      "icon": "✅"
+    },
+    {
+      "code": "SM_STREAK_3",
+      "family": "Streak Milestones",
+      "tier": "Bronze",
+      "name": "Streak 3",
+      "description": "Reach a 3-day streak on a single habit.",
+      "threshold": 3,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_7",
+      "family": "Streak Milestones",
+      "tier": "Bronze",
+      "name": "Streak 7",
+      "description": "Reach a 7-day streak on a single habit.",
+      "threshold": 7,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_14",
+      "family": "Streak Milestones",
+      "tier": "Bronze",
+      "name": "Streak 14",
+      "description": "Reach a 14-day streak on a single habit.",
+      "threshold": 14,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_21",
+      "family": "Streak Milestones",
+      "tier": "Bronze",
+      "name": "Streak 21",
+      "description": "Reach a 21-day streak on a single habit.",
+      "threshold": 21,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_30",
+      "family": "Streak Milestones",
+      "tier": "Silver",
+      "name": "Streak 30",
+      "description": "Reach a 30-day streak on a single habit.",
+      "threshold": 30,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_45",
+      "family": "Streak Milestones",
+      "tier": "Silver",
+      "name": "Streak 45",
+      "description": "Reach a 45-day streak on a single habit.",
+      "threshold": 45,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_60",
+      "family": "Streak Milestones",
+      "tier": "Silver",
+      "name": "Streak 60",
+      "description": "Reach a 60-day streak on a single habit.",
+      "threshold": 60,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_90",
+      "family": "Streak Milestones",
+      "tier": "Silver",
+      "name": "Streak 90",
+      "description": "Reach a 90-day streak on a single habit.",
+      "threshold": 90,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_120",
+      "family": "Streak Milestones",
+      "tier": "Gold",
+      "name": "Streak 120",
+      "description": "Reach a 120-day streak on a single habit.",
+      "threshold": 120,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_180",
+      "family": "Streak Milestones",
+      "tier": "Gold",
+      "name": "Streak 180",
+      "description": "Reach a 180-day streak on a single habit.",
+      "threshold": 180,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_250",
+      "family": "Streak Milestones",
+      "tier": "Gold",
+      "name": "Streak 250",
+      "description": "Reach a 250-day streak on a single habit.",
+      "threshold": 250,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_365",
+      "family": "Streak Milestones",
+      "tier": "Platinum",
+      "name": "Streak 365",
+      "description": "Reach a 365-day streak on a single habit.",
+      "threshold": 365,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_500",
+      "family": "Streak Milestones",
+      "tier": "Platinum",
+      "name": "Streak 500",
+      "description": "Reach a 500-day streak on a single habit.",
+      "threshold": 500,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_750",
+      "family": "Streak Milestones",
+      "tier": "Platinum",
+      "name": "Streak 750",
+      "description": "Reach a 750-day streak on a single habit.",
+      "threshold": 750,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "SM_STREAK_1000",
+      "family": "Streak Milestones",
+      "tier": "Diamond",
+      "name": "Streak 1000",
+      "description": "Reach a 1000-day streak on a single habit.",
+      "threshold": 1000,
+      "unit": "days",
+      "icon": "🔥"
+    },
+    {
+      "code": "WC_WEEK_1",
+      "family": "Weekly Challenges",
+      "tier": "Bronze",
+      "name": "Weekly Warrior 1",
+      "description": "Hit every weekly target for 1 week(s).",
+      "threshold": 1,
+      "unit": "weeks",
+      "icon": "🗓️"
+    },
+    {
+      "code": "WC_WEEK_4",
+      "family": "Weekly Challenges",
+      "tier": "Silver",
+      "name": "Weekly Warrior 4",
+      "description": "Hit every weekly target for 4 week(s).",
+      "threshold": 4,
+      "unit": "weeks",
+      "icon": "🗓️"
+    },
+    {
+      "code": "WC_WEEK_12",
+      "family": "Weekly Challenges",
+      "tier": "Silver",
+      "name": "Weekly Warrior 12",
+      "description": "Hit every weekly target for 12 week(s).",
+      "threshold": 12,
+      "unit": "weeks",
+      "icon": "🗓️"
+    },
+    {
+      "code": "WC_WEEK_26",
+      "family": "Weekly Challenges",
+      "tier": "Gold",
+      "name": "Weekly Warrior 26",
+      "description": "Hit every weekly target for 26 week(s).",
+      "threshold": 26,
+      "unit": "weeks",
+      "icon": "🗓️"
+    },
+    {
+      "code": "WC_WEEK_52",
+      "family": "Weekly Challenges",
+      "tier": "Platinum",
+      "name": "Weekly Warrior 52",
+      "description": "Hit every weekly target for 52 week(s).",
+      "threshold": 52,
+      "unit": "weeks",
+      "icon": "🗓️"
+    },
+    {
+      "code": "WC_WEEK_104",
+      "family": "Weekly Challenges",
+      "tier": "Diamond",
+      "name": "Weekly Warrior 104",
+      "description": "Hit every weekly target for 104 week(s).",
+      "threshold": 104,
+      "unit": "weeks",
+      "icon": "🗓️"
+    },
+    {
+      "code": "MC_MONTH_1",
+      "family": "Monthly Challenges",
+      "tier": "Bronze",
+      "name": "Monthly Master 1",
+      "description": "Hit every monthly target for 1 month(s).",
+      "threshold": 1,
+      "unit": "months",
+      "icon": "📆"
+    },
+    {
+      "code": "MC_MONTH_3",
+      "family": "Monthly Challenges",
+      "tier": "Silver",
+      "name": "Monthly Master 3",
+      "description": "Hit every monthly target for 3 month(s).",
+      "threshold": 3,
+      "unit": "months",
+      "icon": "📆"
+    },
+    {
+      "code": "MC_MONTH_6",
+      "family": "Monthly Challenges",
+      "tier": "Silver",
+      "name": "Monthly Master 6",
+      "description": "Hit every monthly target for 6 month(s).",
+      "threshold": 6,
+      "unit": "months",
+      "icon": "📆"
+    },
+    {
+      "code": "MC_MONTH_12",
+      "family": "Monthly Challenges",
+      "tier": "Gold",
+      "name": "Monthly Master 12",
+      "description": "Hit every monthly target for 12 month(s).",
+      "threshold": 12,
+      "unit": "months",
+      "icon": "📆"
+    },
+    {
+      "code": "MC_MONTH_24",
+      "family": "Monthly Challenges",
+      "tier": "Platinum",
+      "name": "Monthly Master 24",
+      "description": "Hit every monthly target for 24 month(s).",
+      "threshold": 24,
+      "unit": "months",
+      "icon": "📆"
+    },
+    {
+      "code": "MC_MONTH_36",
+      "family": "Monthly Challenges",
+      "tier": "Diamond",
+      "name": "Monthly Master 36",
+      "description": "Hit every monthly target for 36 month(s).",
+      "threshold": 36,
+      "unit": "months",
+      "icon": "📆"
+    },
+    {
+      "code": "HC_HABITS_5",
+      "family": "Habit Collection",
+      "tier": "Bronze",
+      "name": "Collector 5",
+      "description": "Keep 5 active habits at once.",
+      "threshold": 5,
+      "unit": "habits",
+      "icon": "🗂️"
+    },
+    {
+      "code": "HC_HABITS_10",
+      "family": "Habit Collection",
+      "tier": "Silver",
+      "name": "Collector 10",
+      "description": "Keep 10 active habits at once.",
+      "threshold": 10,
+      "unit": "habits",
+      "icon": "🗂️"
+    },
+    {
+      "code": "HC_HABITS_15",
+      "family": "Habit Collection",
+      "tier": "Silver",
+      "name": "Collector 15",
+      "description": "Keep 15 active habits at once.",
+      "threshold": 15,
+      "unit": "habits",
+      "icon": "🗂️"
+    },
+    {
+      "code": "HC_HABITS_20",
+      "family": "Habit Collection",
+      "tier": "Gold",
+      "name": "Collector 20",
+      "description": "Keep 20 active habits at once.",
+      "threshold": 20,
+      "unit": "habits",
+      "icon": "🗂️"
+    },
+    {
+      "code": "HC_HABITS_30",
+      "family": "Habit Collection",
+      "tier": "Gold",
+      "name": "Collector 30",
+      "description": "Keep 30 active habits at once.",
+      "threshold": 30,
+      "unit": "habits",
+      "icon": "🗂️"
+    },
+    {
+      "code": "HC_HABITS_40",
+      "family": "Habit Collection",
+      "tier": "Platinum",
+      "name": "Collector 40",
+      "description": "Keep 40 active habits at once.",
+      "threshold": 40,
+      "unit": "habits",
+      "icon": "🗂️"
+    },
+    {
+      "code": "HC_HABITS_50",
+      "family": "Habit Collection",
+      "tier": "Diamond",
+      "name": "Collector 50",
+      "description": "Keep 50 active habits at once.",
+      "threshold": 50,
+      "unit": "habits",
+      "icon": "🗂️"
+    },
+    {
+      "code": "EB_MORNING_5",
+      "family": "Early Bird",
+      "tier": "Bronze",
+      "name": "Early Bird 5",
+      "description": "Complete 5 check-ins before 8:00 AM.",
+      "threshold": 5,
+      "unit": "mornings",
+      "icon": "🌅"
+    },
+    {
+      "code": "EB_MORNING_15",
+      "family": "Early Bird",
+      "tier": "Silver",
+      "name": "Early Bird 15",
+      "description": "Complete 15 check-ins before 8:00 AM.",
+      "threshold": 15,
+      "unit": "mornings",
+      "icon": "🌅"
+    },
+    {
+      "code": "EB_MORNING_30",
+      "family": "Early Bird",
+      "tier": "Silver",
+      "name": "Early Bird 30",
+      "description": "Complete 30 check-ins before 8:00 AM.",
+      "threshold": 30,
+      "unit": "mornings",
+      "icon": "🌅"
+    },
+    {
+      "code": "EB_MORNING_60",
+      "family": "Early Bird",
+      "tier": "Gold",
+      "name": "Early Bird 60",
+      "description": "Complete 60 check-ins before 8:00 AM.",
+      "threshold": 60,
+      "unit": "mornings",
+      "icon": "🌅"
+    },
+    {
+      "code": "EB_MORNING_120",
+      "family": "Early Bird",
+      "tier": "Platinum",
+      "name": "Early Bird 120",
+      "description": "Complete 120 check-ins before 8:00 AM.",
+      "threshold": 120,
+      "unit": "mornings",
+      "icon": "🌅"
+    },
+    {
+      "code": "EB_MORNING_250",
+      "family": "Early Bird",
+      "tier": "Diamond",
+      "name": "Early Bird 250",
+      "description": "Complete 250 check-ins before 8:00 AM.",
+      "threshold": 250,
+      "unit": "mornings",
+      "icon": "🌅"
+    },
+    {
+      "code": "NO_NIGHT_5",
+      "family": "Night Owl",
+      "tier": "Bronze",
+      "name": "Night Owl 5",
+      "description": "Complete 5 check-ins after 10:00 PM.",
+      "threshold": 5,
+      "unit": "nights",
+      "icon": "🌙"
+    },
+    {
+      "code": "NO_NIGHT_15",
+      "family": "Night Owl",
+      "tier": "Silver",
+      "name": "Night Owl 15",
+      "description": "Complete 15 check-ins after 10:00 PM.",
+      "threshold": 15,
+      "unit": "nights",
+      "icon": "🌙"
+    },
+    {
+      "code": "NO_NIGHT_30",
+      "family": "Night Owl",
+      "tier": "Silver",
+      "name": "Night Owl 30",
+      "description": "Complete 30 check-ins after 10:00 PM.",
+      "threshold": 30,
+      "unit": "nights",
+      "icon": "🌙"
+    },
+    {
+      "code": "NO_NIGHT_60",
+      "family": "Night Owl",
+      "tier": "Gold",
+      "name": "Night Owl 60",
+      "description": "Complete 60 check-ins after 10:00 PM.",
+      "threshold": 60,
+      "unit": "nights",
+      "icon": "🌙"
+    },
+    {
+      "code": "NO_NIGHT_120",
+      "family": "Night Owl",
+      "tier": "Platinum",
+      "name": "Night Owl 120",
+      "description": "Complete 120 check-ins after 10:00 PM.",
+      "threshold": 120,
+      "unit": "nights",
+      "icon": "🌙"
+    },
+    {
+      "code": "NO_NIGHT_250",
+      "family": "Night Owl",
+      "tier": "Diamond",
+      "name": "Night Owl 250",
+      "description": "Complete 250 check-ins after 10:00 PM.",
+      "threshold": 250,
+      "unit": "nights",
+      "icon": "🌙"
+    },
+    {
+      "code": "FO_FOCUS_1",
+      "family": "Focus Sessions",
+      "tier": "Bronze",
+      "name": "Deep Stillness 1",
+      "description": "Finish 1 focus sessions.",
+      "threshold": 1,
+      "unit": "sessions",
+      "icon": "🎧"
+    },
+    {
+      "code": "FO_FOCUS_5",
+      "family": "Focus Sessions",
+      "tier": "Bronze",
+      "name": "Deep Stillness 5",
+      "description": "Finish 5 focus sessions.",
+      "threshold": 5,
+      "unit": "sessions",
+      "icon": "🎧"
+    },
+    {
+      "code": "FO_FOCUS_15",
+      "family": "Focus Sessions",
+      "tier": "Silver",
+      "name": "Deep Stillness 15",
+      "description": "Finish 15 focus sessions.",
+      "threshold": 15,
+      "unit": "sessions",
+      "icon": "🎧"
+    },
+    {
+      "code": "FO_FOCUS_30",
+      "family": "Focus Sessions",
+      "tier": "Silver",
+      "name": "Deep Stillness 30",
+      "description": "Finish 30 focus sessions.",
+      "threshold": 30,
+      "unit": "sessions",
+      "icon": "🎧"
+    },
+    {
+      "code": "FO_FOCUS_60",
+      "family": "Focus Sessions",
+      "tier": "Gold",
+      "name": "Deep Stillness 60",
+      "description": "Finish 60 focus sessions.",
+      "threshold": 60,
+      "unit": "sessions",
+      "icon": "🎧"
+    },
+    {
+      "code": "FO_FOCUS_120",
+      "family": "Focus Sessions",
+      "tier": "Gold",
+      "name": "Deep Stillness 120",
+      "description": "Finish 120 focus sessions.",
+      "threshold": 120,
+      "unit": "sessions",
+      "icon": "🎧"
+    },
+    {
+      "code": "FO_FOCUS_250",
+      "family": "Focus Sessions",
+      "tier": "Platinum",
+      "name": "Deep Stillness 250",
+      "description": "Finish 250 focus sessions.",
+      "threshold": 250,
+      "unit": "sessions",
+      "icon": "🎧"
+    },
+    {
+      "code": "FO_FOCUS_500",
+      "family": "Focus Sessions",
+      "tier": "Platinum",
+      "name": "Deep Stillness 500",
+      "description": "Finish 500 focus sessions.",
+      "threshold": 500,
+      "unit": "sessions",
+      "icon": "🎧"
+    },
+    {
+      "code": "FO_FOCUS_1000",
+      "family": "Focus Sessions",
+      "tier": "Diamond",
+      "name": "Deep Stillness 1000",
+      "description": "Finish 1000 focus sessions.",
+      "threshold": 1000,
+      "unit": "sessions",
+      "icon": "🎧"
+    },
+    {
+      "code": "GC_GOALS_1",
+      "family": "Goal Completion",
+      "tier": "Bronze",
+      "name": "Goal Getter 1",
+      "description": "Reach a daily target 1 times.",
+      "threshold": 1,
+      "unit": "targets",
+      "icon": "🎯"
+    },
+    {
+      "code": "GC_GOALS_10",
+      "family": "Goal Completion",
+      "tier": "Bronze",
+      "name": "Goal Getter 10",
+      "description": "Reach a daily target 10 times.",
+      "threshold": 10,
+      "unit": "targets",
+      "icon": "🎯"
+    },
+    {
+      "code": "GC_GOALS_30",
+      "family": "Goal Completion",
+      "tier": "Silver",
+      "name": "Goal Getter 30",
+      "description": "Reach a daily target 30 times.",
+      "threshold": 30,
+      "unit": "targets",
+      "icon": "🎯"
+    },
+    {
+      "code": "GC_GOALS_75",
+      "family": "Goal Completion",
+      "tier": "Silver",
+      "name": "Goal Getter 75",
+      "description": "Reach a daily target 75 times.",
+      "threshold": 75,
+      "unit": "targets",
+      "icon": "🎯"
+    },
+    {
+      "code": "GC_GOALS_150",
+      "family": "Goal Completion",
+      "tier": "Gold",
+      "name": "Goal Getter 150",
+      "description": "Reach a daily target 150 times.",
+      "threshold": 150,
+      "unit": "targets",
+      "icon": "🎯"
+    },
+    {
+      "code": "GC_GOALS_300",
+      "family": "Goal Completion",
+      "tier": "Platinum",
+      "name": "Goal Getter 300",
+      "description": "Reach a daily target 300 times.",
+      "threshold": 300,
+      "unit": "targets",
+      "icon": "🎯"
+    },
+    {
+      "code": "GC_GOALS_600",
+      "family": "Goal Completion",
+      "tier": "Diamond",
+      "name": "Goal Getter 600",
+      "description": "Reach a daily target 600 times.",
+      "threshold": 600,
+      "unit": "targets",
+      "icon": "🎯"
+    },
+    {
+      "code": "MT_MOODS_10",
+      "family": "Mood Tracking",
+      "tier": "Bronze",
+      "name": "Mood Ripples 10",
+      "description": "Attach moods to 10 check-ins.",
+      "threshold": 10,
+      "unit": "moods",
+      "icon": "🎭"
+    },
+    {
+      "code": "MT_MOODS_50",
+      "family": "Mood Tracking",
+      "tier": "Silver",
+      "name": "Mood Ripples 50",
+      "description": "Attach moods to 50 check-ins.",
+      "threshold": 50,
+      "unit": "moods",
+      "icon": "🎭"
+    },
+    {
+      "code": "MT_MOODS_150",
+      "family": "Mood Tracking",
+      "tier": "Gold",
+      "name": "Mood Ripples 150",
+      "description": "Attach moods to 150 check-ins.",
+      "threshold": 150,
+      "unit": "moods",
+      "icon": "🎭"
+    },
+    {
+      "code": "MT_MOODS_400",
+      "family": "Mood Tracking",
+      "tier": "Platinum",
+      "name": "Mood Ripples 400",
+      "description": "Attach moods to 400 check-ins.",
+      "threshold": 400,
+      "unit": "moods",
+      "icon": "🎭"
+    },
+    {
+      "code": "MT_MOODS_1000",
+      "family": "Mood Tracking",
+      "tier": "Diamond",
+      "name": "Mood Ripples 1000",
+      "description": "Attach moods to 1000 check-ins.",
+      "threshold": 1000,
+      "unit": "moods",
+      "icon": "🎭"
+    },
+    {
+      "code": "CB_COMEBACK_7",
+      "family": "Comeback Milestones",
+      "tier": "Silver",
+      "name": "Comeback 7",
+      "description": "Rebuild a 7-day streak after losing one.",
+      "threshold": 7,
+      "unit": "days",
+      "icon": "💪"
+    },
+    {
+      "code": "CB_COMEBACK_21",
+      "family": "Comeback Milestones",
+      "tier": "Gold",
+      "name": "Comeback 21",
+      "description": "Rebuild a 21-day streak after losing one.",
+      "threshold": 21,
+      "unit": "days",
+      "icon": "💪"
+    },
+    {
+      "code": "CB_COMEBACK_60",
+      "family": "Comeback Milestones",
+      "tier": "Platinum",
+      "name": "Comeback 60",
+      "description": "Rebuild a 60-day streak after losing one.",
+      "threshold": 60,
+      "unit": "days",
+      "icon": "💪"
+    }
+  ]
+}

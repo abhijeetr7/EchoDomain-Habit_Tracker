@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "total": 10,
+  "themes": [
+    {
+      "name": "Parchment",
+      "description": "Warm paper background",
+      "background": "#F5EBE0",
+      "foreground": "#3B2F26",
+      "accents": [
+        "#D4A373",
+        "#B45309"
+      ]
+    },
+    {
+      "name": "Deep Pond",
+      "description": "Dark water gradient",
+      "background": "#0E2A33",
+      "foreground": "#E7FFFA",
+      "accents": [
+        "#2DD4BF",
+        "#0E7490"
+      ]
+    },
+    {
+      "name": "Sunrise",
+      "description": "Morning gradient",
+      "background": "#FFF7ED",
+      "foreground": "#431407",
+      "accents": [
+        "#FB923C",
+        "#FDE68A"
+      ]
+    },
+    {
+      "name": "Grove",
+      "description": "Forest tones",
+      "background": "#0E2417",
+      "foreground": "#ECFDF5",
+      "accents": [
+        "#4ADE80",
+        "#15803D"
+      ]
+    },
+    {
+      "name": "Ink",
+      "description": "Black editorial",
+      "background": "#0A0A0F",
+      "foreground": "#FAFAFA",
+      "accents": [
+        "#E7E7EF",
+        "#7C7C8E"
+      ]
+    },
+    {
+      "name": "Blossom",
+      "description": "Soft petals",
+      "background": "#2A1420",
+      "foreground": "#FFF1F7",
+      "accents": [
+        "#F9A8D4",
+        "#DB2777"
+      ]
+    },
+    {
+      "name": "Midnight",
+      "description": "Starfield navy",
+      "background": "#0A0F1E",
+      "foreground": "#E0E7FF",
+      "accents": [
+        "#93C5FD",
+        "#1E3A8A"
+      ]
+    },
+    {
+      "name": "Zen",
+      "description": "Raked sand minimal",
+      "background": "#EDE6D8",
+      "foreground": "#2A241C",
+      "accents": [
+        "#A89B7E",
+        "#6B5D45"
+      ]
+    },
+    {
+      "name": "Tide",
+      "description": "Ocean blues",
+      "background": "#082F49",
+      "foreground": "#E0F2FE",
+      "accents": [
+        "#38BDF8",
+        "#0369A1"
+      ]
+    },
+    {
+      "name": "Ember",
+      "description": "Warm hearth glow",
+      "background": "#2A150E",
+      "foreground": "#FFEDD5",
+      "accents": [
+        "#EA580C",
+        "#9A3412"
+      ]
+    }
+  ]
+}

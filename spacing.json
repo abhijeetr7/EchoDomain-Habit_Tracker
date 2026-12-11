@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "base": 4,
+  "scale": { "xs": 4, "s": 8, "m": 14, "l": 20, "xl": 28, "xxl": 40 },
+  "screenPadding": 20
+}

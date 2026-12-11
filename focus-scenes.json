@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "total": 14,
+  "scenes": [
+    {
+      "code": "Lake at Dawn",
+      "name": "Lake at Dawn",
+      "mood": "Still lake, rising sun, drifting mist",
+      "palette": [
+        "#0F2B3A",
+        "#7FB3C8",
+        "#F4E1C1"
+      ]
+    },
+    {
+      "code": "Koi Pond",
+      "name": "Koi Pond",
+      "mood": "Koi swimming beneath lily pads",
+      "palette": [
+        "#0B3E32",
+        "#2DD4BF",
+        "#A7F3D0"
+      ]
+    },
+    {
+      "code": "Night Garden",
+      "name": "Night Garden",
+      "mood": "Fireflies over a dark garden",
+      "palette": [
+        "#101820",
+        "#3B2F4A",
+        "#FDE68A"
+      ]
+    },
+    {
+      "code": "Mountain Calm",
+      "name": "Mountain Calm",
+      "mood": "Layered ridgelines under pale sky",
+      "palette": [
+        "#1E293B",
+        "#94A3B8",
+        "#E2E8F0"
+      ]
+    },
+    {
+      "code": "Desert Dusk",
+      "name": "Desert Dusk",
+      "mood": "Dunes and a low amber sun",
+      "palette": [
+        "#4A2C0F",
+        "#D97706",
+        "#FDBA74"
+      ]
+    },
+    {
+      "code": "Rain on Leaves",
+      "name": "Rain on Leaves",
+      "mood": "Raindrops sliding across foliage",
+      "palette": [
+        "#12261E",
+        "#3F6212",
+        "#BEF264"
+      ]
+    },
+    {
+      "code": "Snowy Pines",
+      "name": "Snowy Pines",
+      "mood": "Falling snow over pine silhouettes",
+      "palette": [
+        "#16232E",
+        "#5C7C96",
+        "#F1F5F9"
+      ]
+    },
+    {
+      "code": "Ocean Depth",
+      "name": "Ocean Depth",
+      "mood": "Slow rolling deep-sea gradient",
+      "palette": [
+        "#06203B",
+        "#0E5A8A",
+        "#67E8F9"
+      ]
+    },
+    {
+      "code": "Zen Garden",
+      "name": "Zen Garden",
+      "mood": "Raked sand circles and a single stone",
+      "palette": [
+        "#3B2F26",
+        "#D4A373",
+        "#F5EBE0"
+      ]
+    },
+    {
+      "code": "Cloud Drift",
+      "name": "Cloud Drift",
+      "mood": "Soft clouds passing overhead",
+      "palette": [
+        "#334155",
+        "#93C5FD",
+        "#F8FAFC"
+      ]
+    },
+    {
+      "code": "Moonlit Ripple",
+      "name": "Moonlit Ripple",
+      "mood": "Moonlight reflected on water",
+      "palette": [
+        "#0F1B2D",
+        "#62559A",
+        "#E0E7FF"
+      ]
+    },
+    {
+      "code": "Bamboo Grove",
+      "name": "Bamboo Grove",
+      "mood": "Swaying bamboo stalks",
+      "palette": [
+        "#14301F",
+        "#4D7C0F",
+        "#BEF264"
+      ]
+    },
+    {
+      "code": "Ember Hearth",
+      "name": "Ember Hearth",
+      "mood": "Warm hearth with drifting embers",
+      "palette": [
+        "#2A150E",
+        "#EA580C",
+        "#FED7AA"
+      ]
+    },
+    {
+      "code": "Starry Still",
+      "name": "Starry Still",
+      "mood": "Stars over a quiet horizon",
+      "palette": [
+        "#0A0F1E",
+        "#1E3A8A",
+        "#C7D2FE"
+      ]
+    }
+  ]
+}

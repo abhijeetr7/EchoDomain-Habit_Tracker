@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "principles": [
+    "Ripple rings are the product identity: 3 concentric rings, 0.11s stagger, 0.8s grow, ease-out",
+    "Heatmap pulse: wave outward from source cell, 55ms per ring of distance, max 3",
+    "Entrances: fade+slide spring (response 0.4, damping 0.85), 45ms item stagger",
+    "Confetti: 24 particles, seeded per trigger (deterministic), 1.4s fall",
+    "All ambient loops pause under app Reduce Motion AND OS Reduce Motion",
+    "Animation never touches business logic; renderers read derived state only"
+  ],
+  "durations": { "tap": 0.15, "entrance": 0.4, "ripple": 0.8, "confetti": 1.4, "sheet": 0.42 }
+}

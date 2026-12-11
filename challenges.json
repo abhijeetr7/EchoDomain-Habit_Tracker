@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "total": 10,
+  "challenges": [
+    {
+      "code": "NO_SUGAR_30",
+      "name": "No Sugar 30",
+      "durationDays": 30,
+      "target": {
+        "goalType": "daily",
+        "type": "avoid"
+      },
+      "habitTemplate": {
+        "name": "No Sugar",
+        "icon": "🚫糖",
+        "color": "Crimson",
+        "cardStyle": "Ember",
+        "goal": {
+          "goalType": "daily",
+          "target": 1,
+          "unit": "day"
+        }
+      },
+      "description": "No Sugar 30 — 30-day guided program."
+    },
+    {
+      "code": "STEPS_10K_30",
+      "name": "10K Steps 30",
+      "durationDays": 30,
+      "target": {
+        "goalType": "daily",
+        "type": "amount"
+      },
+      "habitTemplate": {
+        "name": "10K Steps",
+        "icon": "👣",
+        "color": "Leaf",
+        "cardStyle": "Pulse",
+        "goal": {
+          "goalType": "daily",
+          "target": 10000,
+          "unit": "steps"
+        }
+      },
+      "description": "10K Steps 30 — 30-day guided program."
+    },
+    {
+      "code": "READ_DAILY_30",
+      "name": "Read Daily 30",
+      "durationDays": 30,
+      "target": {
+        "goalType": "daily",
+        "type": "amount"
+      },
+      "habitTemplate": {
+        "name": "Read Daily",
+        "icon": "📖",
+        "color": "Indigo",
+        "cardStyle": "Aurora",
+        "goal": {
+          "goalType": "daily",
+          "target": 20,
+          "unit": "pages"
+        }
+      },
+      "description": "Read Daily 30 — 30-day guided program."
+    },
+    {
+      "code": "MEDITATE_21",
+      "name": "Meditate 21",
+      "durationDays": 21,
+      "target": {
+        "goalType": "daily",
+        "type": "amount"
+      },
+      "habitTemplate": {
+        "name": "Meditate",
+        "icon": "🧘",
+        "color": "Violet",
+        "cardStyle": "Mist",
+        "goal": {
+          "goalType": "daily",
+          "target": 10,
+          "unit": "minutes"
+        }
+      },
+      "description": "Meditate 21 — 21-day guided program."
+    },
+    {
+      "code": "HYDRATE_30",
+      "name": "Hydrate 30",
+      "durationDays": 30,
+      "target": {
+        "goalType": "daily",
+        "type": "amount"
+      },
+      "habitTemplate": {
+        "name": "Hydrate",
+        "icon": "💧",
+        "color": "Ocean",
+        "cardStyle": "Bubbles",
+        "goal": {
+          "goalType": "daily",
+          "target": 8,
+          "unit": "glasses"
+        }
+      },
+      "description": "Hydrate 30 — 30-day guided program."
+    },
+    {
+      "code": "MOVE_21",
+      "name": "Move 21",
+      "durationDays": 21,
+      "target": {
+        "goalType": "daily",
+        "type": "check"
+      },
+      "habitTemplate": {
+        "name": "Move Daily",
+        "icon": "🏃",
+        "color": "Coral",
+        "cardStyle": "Pulse",
+        "goal": {
+          "goalType": "daily",
+          "target": 1,
+          "unit": "session"
+        }
+      },
+      "description": "Move 21 — 21-day guided program."
+    },
+    {
+      "code": "JOURNAL_30",
+      "name": "Journal 30",
+      "durationDays": 30,
+      "target": {
+        "goalType": "daily",
+        "type": "check"
+      },
+      "habitTemplate": {
+        "name": "Journal",
+        "icon": "📓",
+        "color": "Honey",
+        "cardStyle": "Drift",
+        "goal": {
+          "goalType": "daily",
+          "target": 1,
+          "unit": "entry"
+        }
+      },
+      "description": "Journal 30 — 30-day guided program."
+    },
+    {
+      "code": "EARLY_BIRD_21",
+      "name": "Early Bird 21",
+      "durationDays": 21,
+      "target": {
+        "goalType": "daily",
+        "type": "check"
+      },
+      "habitTemplate": {
+        "name": "Early Bird",
+        "icon": "🌅",
+        "color": "Amber",
+        "cardStyle": "Glow",
+        "goal": {
+          "goalType": "daily",
+          "target": 1,
+          "unit": "morning",
+          "notes": "Complete before 8:00 local time"
+        }
+      },
+      "description": "Early Bird 21 — 21-day guided program."
+    },
+    {
+      "code": "DEEP_WORK_14",
+      "name": "Deep Work 14",
+      "durationDays": 14,
+      "target": {
+        "goalType": "daily",
+        "type": "amount"
+      },
+      "habitTemplate": {
+        "name": "Deep Work",
+        "icon": "🎯",
+        "color": "Navy",
+        "cardStyle": "Wave",
+        "goal": {
+          "goalType": "daily",
+          "target": 60,
+          "unit": "minutes"
+        }
+      },
+      "description": "Deep Work 14 — 14-day guided program."
+    },
+    {
+      "code": "NO_SNOOZE_30",
+      "name": "No Snooze 30",
+      "durationDays": 30,
+      "target": {
+        "goalType": "daily",
+        "type": "avoid"
+      },
+      "habitTemplate": {
+        "name": "No Snooze",
+        "icon": "⏰",
+        "color": "Teal",
+        "cardStyle": "Tide",
+        "goal": {
+          "goalType": "daily",
+          "target": 1,
+          "unit": "day"
+        }
+      },
+      "description": "No Snooze 30 — 30-day guided program."
+    }
+  ]
+}

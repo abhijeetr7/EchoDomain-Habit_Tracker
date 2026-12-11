@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "animated": [
+    {
+      "code": "Ripple",
+      "description": "Concentric water rings emanate from the progress ring on completion"
+    },
+    {
+      "code": "Bloom",
+      "description": "Progress ring blossoms into flower petals as the target nears"
+    },
+    {
+      "code": "Pulse",
+      "description": "Soft heartbeat pulse when the daily target is within reach"
+    },
+    {
+      "code": "Wave",
+      "description": "A water line rises behind the card in sync with progress"
+    },
+    {
+      "code": "Drift",
+      "description": "Slow ambient particle drift across the card surface"
+    },
+    {
+      "code": "Shimmer",
+      "description": "Sweeping light sheen across the card every few seconds"
+    },
+    {
+      "code": "Koi",
+      "description": "A small koi silhouette swims along the progress arc"
+    },
+    {
+      "code": "Lotus",
+      "description": "Lotus bud grows at the card corner, blooming at 100%"
+    },
+    {
+      "code": "Aurora",
+      "description": "Northern-lights gradient slowly rotating in the card background"
+    },
+    {
+      "code": "Glow",
+      "description": "Card border glow intensifies with streak length"
+    },
+    {
+      "code": "Confetti",
+      "description": "Micro-confetti burst on target completion"
+    },
+    {
+      "code": "Firefly",
+      "description": "Fireflies gather toward the ring as evening reminders approach"
+    },
+    {
+      "code": "Tide",
+      "description": "Tidal ebb/flow motion at the card bottom edge"
+    },
+    {
+      "code": "Mist",
+      "description": "Low fog rolling through the card, clearing at 100%"
+    },
+    {
+      "code": "Ember",
+      "description": "Warm ember sparks rise when the habit is nearly missed"
+    },
+    {
+      "code": "Snowfall",
+      "description": "Gentle snow drift inside the card for calm/winter habits"
+    },
+    {
+      "code": "Bubbles",
+      "description": "Bubbles rise when the habit is a water/count type"
+    }
+  ],
+  "classic": [
+    {
+      "code": "Solid",
+      "description": "Flat color background, ring, name and target"
+    },
+    {
+      "code": "Minimal",
+      "description": "Typography-first card, hairline ring"
+    },
+    {
+      "code": "Outline",
+      "description": "Transparent fill with a bold colored outline"
+    },
+    {
+      "code": "Contrast",
+      "description": "Dark/light inverted card within the theme"
+    },
+    {
+      "code": "Badge",
+      "description": "Compact rounded square emphasizing icon and streak count"
+    }
+  ]
+}

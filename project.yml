@@ -1,0 +1,145 @@
+name: Ripple
+options:
+  bundleIdPrefix: day.ripple
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.4"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_STYLE: swift
+
+# ---------------------------------------------------------------- packages
+packages:
+  # Argon2id for cross-platform backup encryption (Rust/C wrapper).
+  # Pin the exact revision in production; verify against the test vectors
+  # in test-data/backups/.
+  Argon2:
+    url: https://github.com/philip-bui/argon2-swift
+    from: 1.0.0
+
+# ---------------------------------------------------------------- app target
+targets:
+  Ripple:
+    type: application
+    platform: iOS
+    sources:
+      - path: Ripple
+      - path: RippleCore
+      - path: Features
+      - path: Integrations/GoogleDrive
+      - path: Integrations/PlatformUsage
+      - path: Resources/Catalogs
+        buildPhase: resources
+      - path: ../shared-spec/catalogues
+        buildPhase: resources
+      - path: Resources/AppIcons
+        buildPhase: resources
+    dependencies:
+      - package: Argon2
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: day.ripple.app
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: WELBEING_NATIVE
+        OTHER_LDFLAGS: "-ObjC"
+        INFOPLIST_KEY_NSUserNotificationsUsageDescription: >-
+          Ripple sends optional local reminders for your habits. Nothing leaves your device.
+    entitlements:
+      path: Ripple.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.ripple.shared
+        com.apple.developer.family-controls:
+          distribution: false   # flip to true once Apple grants the entitlement
+        com.apple.developer.devicecheck: false
+
+  # ------------------------------------------------------------ widget extension
+  RippleWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/Widgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: day.ripple.app.widgets
+        INFOPLIST_KEY_NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        GENERATE_INFOPLIST_FILE: YES
+    entitlements:
+      path: Extensions/Widgets/RippleWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.ripple.shared
+    dependencies:
+      - target: Ripple   # App Intents live in the app target; extension links them
+
+  # ------------------------------------------------------------ Screen Time extensions
+  # These targets REQUIRE the Family Controls entitlement from Apple for
+  # distribution. Until granted, build them behind WELBEING_NATIVE=0 —
+  # the app runs with the soft-focus fallback (spec §5.2 boundary).
+  RippleDeviceActivityMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/DeviceActivityMonitor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: day.ripple.app.devicemonitor
+        GENERATE_INFOPLIST_FILE: YES
+    entitlements:
+      path: Extensions/DeviceActivityMonitor/RippleDeviceActivityMonitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+
+  RippleShield:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/ShieldConfiguration
+      - path: Extensions/ShieldAction
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: day.ripple.app.shield
+        GENERATE_INFOPLIST_FILE: YES
+    entitlements:
+      path: Extensions/ShieldConfiguration/RippleShield.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+
+# ---------------------------------------------------------------- test target
+  RippleTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Ripple
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: day.ripple.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+# ---------------------------------------------------------------- schemes
+schemes:
+  Ripple:
+    build:
+      targets:
+        Ripple: all
+        RippleTests: [test]
+    test:
+      targets: [RippleTests]
+  Ripple-SoftFocus:   # development scheme without Screen Time entitlements
+    build:
+      targets:
+        Ripple: all
+    run:
+      config: Debug

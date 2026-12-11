@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "total": 5,
+  "accents": [
+    {
+      "name": "Teal",
+      "hex": "#2DD4BF"
+    },
+    {
+      "name": "Indigo",
+      "hex": "#818CF8"
+    },
+    {
+      "name": "Amber",
+      "hex": "#FBBF24"
+    },
+    {
+      "name": "Rose",
+      "hex": "#FB7185"
+    },
+    {
+      "name": "Leaf",
+      "hex": "#4ADE80"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "total": 6,
+  "fonts": [
+    {
+      "name": "System",
+      "description": "SF Pro / system default"
+    },
+    {
+      "name": "Serif",
+      "description": "New York / system serif"
+    },
+    {
+      "name": "Rounded",
+      "description": "SF Rounded / system rounded"
+    },
+    {
+      "name": "Mono",
+      "description": "SF Mono / system monospace"
+    },
+    {
+      "name": "Slab",
+      "description": "Custom slab serif asset"
+    },
+    {
+      "name": "Display",
+      "description": "Custom high-contrast display asset"
+    }
+  ]
+}

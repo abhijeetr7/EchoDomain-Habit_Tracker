@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ripple.day/schema/backup.schema.json",
+  "title": "Ripple Backup Container (v1)",
+  "description": "The authoritative cross-platform .ripplebackup contract. Byte layout lives in docs/BACKUP_FORMAT.md; this schema describes the decoded structures both platforms must accept.",
+  "type": "object",
+  "required": ["habits", "habitLogs", "schedules", "stacks", "reminders",
+                "focusSessions", "focusRules", "appLimits", "moods",
+                "achievements", "challenges", "pondState", "preferences"],
+  "properties": {
+    "habits": {"type": "array", "items": {"$ref": "#/$defs/habit"}},
+    "habitLogs": {"type": "array", "items": {"$ref": "#/$defs/habitLog"}},
+    "schedules": {"type": "array", "items": {"$ref": "#/$defs/schedule"}},
+    "stacks": {"type": "array", "items": {"$ref": "#/$defs/stack"}},
+    "reminders": {"type": "array", "items": {"$ref": "#/$defs/reminder"}},
+    "focusSessions": {"type": "array", "items": {"$ref": "#/$defs/focusSession"}},
+    "focusRules": {"type": "array", "items": {"$ref": "#/$defs/focusRule"}},
+    "appLimits": {"type": "array", "items": {"$ref": "#/$defs/appLimit"}},
+    "moods": {"type": "array", "items": {"$ref": "#/$defs/mood"}},
+    "achievements": {"type": "array", "items": {"$ref": "#/$defs/achievement"}},
+    "challenges": {"type": "array", "items": {"$ref": "#/$defs/challenge"}},
+    "pondState": {"oneOf": [{"$ref": "#/$defs/pond"}, {"type": "null"}]},
+    "preferences": {"$ref": "#/$defs/preferences"}
+  },
+  "$defs": {
+    "uuid": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"},
+    "dayKey": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+               "description": "Local calendar date at completion; streaks evaluate on this"},
+    "isoDate": {"type": "string", "format": "date-time"},
+    "habit": {"type": "object", "required": ["id", "name", "icon", "colorKey", "cardStyle", "position", "starred", "status", "goalType", "goalKind", "createdAt", "updatedAt"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"},
+      "name": {"type": "string"}, "icon": {"type": "string"},
+      "colorKey": {"enum": ["Teal","Ocean","Sky","Indigo","Violet","Orchid","Magenta","Rose","Coral","Amber","Lime","Leaf","Jade","Pine","Moss","Honey","Copper","Clay","Sand","Stone","Slate","Navy","Plum","Crimson"]},
+      "cardStyle": {"enum": ["Ripple","Bloom","Pulse","Wave","Drift","Shimmer","Koi","Lotus","Aurora","Glow","Confetti","Firefly","Tide","Mist","Ember","Snowfall","Bubbles","Solid","Minimal","Outline","Contrast","Badge"]},
+      "position": {"type": "integer"}, "starred": {"type": "boolean"},
+      "status": {"enum": ["active","archived","deleted"]},
+      "goalType": {"enum": ["daily","weekly","monthly","none"]},
+      "goalKind": {"enum": ["check","amount","avoid"]},
+      "dailyTarget": {"type": ["number","null"]},
+      "weeklyTarget": {"type": ["number","null"]},
+      "unit": {"type": ["string","null"]},
+      "createdAt": {"$ref": "#/$defs/isoDate"}, "updatedAt": {"$ref": "#/$defs/isoDate"},
+      "deletedAt": {"type": ["string","null"]},
+      "stackPosition": {"type": ["integer","null"]}
+    }},
+    "habitLog": {"type": "object", "required": ["id","habitId","dayKey","amount","completedAt","createdAt"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"}, "habitId": {"$ref": "#/$defs/uuid"},
+      "dayKey": {"$ref": "#/$defs/dayKey"},
+      "amount": {"type": "number"},
+      "completedAt": {"$ref": "#/$defs/isoDate"},
+      "note": {"type": ["string","null"]},
+      "createdAt": {"$ref": "#/$defs/isoDate"},
+      "deletedAt": {"type": ["string","null"]}
+    }},
+    "schedule": {"type": "object", "required": ["id","habitId","weekdays","restDays","timezone","startDateKey"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"}, "habitId": {"$ref": "#/$defs/uuid"},
+      "weekdays": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 7}},
+      "restDays": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 7}},
+      "timezone": {"type": "string"},
+      "startDateKey": {"$ref": "#/$defs/dayKey"},
+      "endDateKey": {"type": ["string","null"]}
+    }},
+    "stack": {"type": "object", "required": ["id","name","position","items"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"}, "name": {"type": "string"}, "position": {"type": "integer"},
+      "items": {"type": "array", "items": {"type": "object", "required": ["id","habitId","position","requiresPrevious"], "properties": {
+        "id": {"$ref": "#/$defs/uuid"}, "habitId": {"$ref": "#/$defs/uuid"},
+        "position": {"type": "integer"}, "requiresPrevious": {"type": "boolean"}}}}
+    }},
+    "reminder": {"type": "object", "required": ["id","habitId","time","adaptive","enabled"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"}, "habitId": {"$ref": "#/$defs/uuid"},
+      "time": {"$ref": "#/$defs/isoDate"}, "adaptive": {"type": "boolean"}, "enabled": {"type": "boolean"}}},
+    "focusSession": {"type": "object", "required": ["id","sceneCode","plannedMinutes","startedAt","completed"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"},
+      "habitId": {"type": ["string","null"]},
+      "sceneCode": {"type": "string"}, "plannedMinutes": {"type": "number"},
+      "startedAt": {"$ref": "#/$defs/isoDate"},
+      "endedAt": {"type": ["string","null"]}, "completed": {"type": "boolean"}}},
+    "focusRule": {"type": "object", "required": ["id","name","startTime","endTime","weekdays","appSelectionTokens","themeName","enabled"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"}, "habitId": {"type": ["string","null"]},
+      "name": {"type": "string"},
+      "startTime": {"$ref": "#/$defs/isoDate"}, "endTime": {"$ref": "#/$defs/isoDate"},
+      "weekdays": {"type": "array", "items": {"type": "integer"}},
+      "appSelectionTokens": {"type": "array", "items": {"type": "string"}},
+      "themeName": {"type": "string"}, "enabled": {"type": "boolean"}}},
+    "appLimit": {"type": "object", "required": ["id","appIdentifier","appName"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"}, "appIdentifier": {"type": "string"},
+      "appName": {"type": "string"},
+      "dailyBudgetSeconds": {"type": ["number","null"]},
+      "lockUntil": {"type": ["string","null"]}}},
+    "mood": {"type": "object", "required": ["id","dayKey","mood","note","createdAt"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"},
+      "habitId": {"type": ["string","null"]}, "habitLogId": {"type": ["string","null"]},
+      "dayKey": {"$ref": "#/$defs/dayKey"},
+      "mood": {"enum": ["😄","🙂","😐","🙁","😫"]},
+      "note": {"type": "string"},
+      "createdAt": {"$ref": "#/$defs/isoDate"},
+      "deletedAt": {"type": ["string","null"]}}},
+    "achievement": {"type": "object", "required": ["id","code","unlockedAt","progressSnapshot"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"}, "code": {"type": "string"},
+      "unlockedAt": {"$ref": "#/$defs/isoDate"},
+      "celebratedAt": {"type": ["string","null"]},
+      "progressSnapshot": {"type": "integer"}}},
+    "challenge": {"type": "object", "required": ["id","challengeCode","startDateKey","endDateKey","status","habitId"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"}, "challengeCode": {"type": "string"},
+      "startDateKey": {"$ref": "#/$defs/dayKey"}, "endDateKey": {"$ref": "#/$defs/dayKey"},
+      "status": {"enum": ["active","completed","cancelled"]},
+      "habitId": {"$ref": "#/$defs/uuid"}}},
+    "pond": {"type": "object", "required": ["id","progressionLevel","lilyPadCount","lotusCount","koiCount","decorationCount","rippleEpoch","visualSeed"], "properties": {
+      "id": {"$ref": "#/$defs/uuid"}, "progressionLevel": {"type": "integer"},
+      "lilyPadCount": {"type": "integer"}, "lotusCount": {"type": "integer"},
+      "koiCount": {"type": "integer"}, "decorationCount": {"type": "integer"},
+      "rippleEpoch": {"type": "integer"}, "visualSeed": {"type": "integer"}}},
+    "preferences": {"type": "object", "required": ["themeMode","accentName","fontName","appIconName","weekStartsMonday","reduceMotion","notificationsEnabled","smartRemindersEnabled"], "properties": {
+      "themeMode": {"enum": ["light","dark","oled","auto"]},
+      "accentName": {"enum": ["Teal","Indigo","Amber","Rose","Leaf"]},
+      "fontName": {"enum": ["System","Serif","Rounded","Mono","Slab","Display"]},
+      "appIconName": {"type": "string"},
+      "weekStartsMonday": {"type": "boolean"},
+      "reduceMotion": {"type": "boolean"},
+      "notificationsEnabled": {"type": "boolean"},
+      "smartRemindersEnabled": {"type": "boolean"}}}
+  }
+}

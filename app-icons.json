@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "total": 8,
+  "icons": [
+    {
+      "name": "Ripple Classic",
+      "description": "Single water ring, teal"
+    },
+    {
+      "name": "Ripple Dark",
+      "description": "Same ring, true-black background"
+    },
+    {
+      "name": "Ripple Bloom",
+      "description": "Ring with lotus accent"
+    },
+    {
+      "name": "Ripple Koi",
+      "description": "Ring with small koi accent"
+    },
+    {
+      "name": "Ripple Dawn",
+      "description": "Warm amber gradient ring"
+    },
+    {
+      "name": "Ripple Grove",
+      "description": "Green gradient ring"
+    },
+    {
+      "name": "Ripple Violet",
+      "description": "Violet gradient ring"
+    },
+    {
+      "name": "Ripple Mono",
+      "description": "Monochrome ring for tinted icons"
+    }
+  ]
+}

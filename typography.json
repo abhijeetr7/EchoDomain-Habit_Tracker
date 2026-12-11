@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "fonts": ["System", "Serif", "Rounded", "Mono", "Slab", "Display"],
+  "scale": {
+    "display": 44, "titleLarge": 32, "title": 24, "headline": 17,
+    "body": 15, "callout": 13, "caption": 12, "micro": 10
+  },
+  "weights": { "heavy": 800, "bold": 700, "semibold": 600, "medium": 500, "regular": 400 }
+}
