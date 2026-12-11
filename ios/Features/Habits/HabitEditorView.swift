@@ -34,48 +34,8 @@ struct HabitEditorView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Name & icon") {
-                    TextField("Habit name", text: $name)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 10) {
-                            ForEach(iconChoices, id: \.self) { choice in
-                                Button {
-                                    icon = choice
-                                } label: {
-                                    Text(choice)
-                                        .font(.system(size: 26))
-                                        .frame(width: 46, height: 46)
-                                        .background(
-                                            icon == choice ? palette.accent.opacity(0.2) : Color.clear,
-                                            in: RoundedRectangle(cornerRadius: 12)
-                                        )
-                                        .overlay(
-                                            RoundedRectangle(cornerRadius: 12)
-                                                .strokeBorder(icon == choice ? palette.accent : Color.clear)
-                                        )
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-                    Toggle("Star this habit", isOn: $starred)
-                }
-
-                Section("Appearance — all 24 colors, 22 styles unlocked") {
-                    colorGrid
-                    Picker("Card style", selection: $cardStyle) {
-                        Group {
-                            ForEach(RippleCatalog.CardStyle.animated) { style in
-                                Text("\(style.rawValue) ✨").tag(style.rawValue)
-                            }
-                        }
-                        Group {
-                            ForEach(RippleCatalog.CardStyle.classic) { style in
-                                Text(style.rawValue).tag(style.rawValue)
-                            }
-                        }
-                    }
-                }
+                nameAndIconSection
+                appearanceSection
 
                 Section("Goal") {
                     Picker("Goal", selection: $goalType) {
@@ -141,6 +101,51 @@ struct HabitEditorView: View {
 
     private var iconChoices: [String] {
         ["⭐", "📖", "💧", "🏃", "🧘", "💪", "😴", "🥗", "✍️", "🎸", "🧠", "💰", "🌿", "☀️", "🚫", "🦷"]
+    }
+
+    @ViewBuilder
+    private var nameAndIconSection: some View {
+        Section("Name & icon") {
+            TextField("Habit name", text: $name)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(iconChoices, id: \.self) { choice in
+                        Button {
+                            icon = choice
+                        } label: {
+                            Text(choice)
+                                .font(.system(size: 26))
+                                .frame(width: 46, height: 46)
+                                .background(
+                                    icon == choice ? palette.accent.opacity(0.2) : Color.clear,
+                                    in: RoundedRectangle(cornerRadius: 12)
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .strokeBorder(icon == choice ? palette.accent : Color.clear)
+                                )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            Toggle("Star this habit", isOn: $starred)
+        }
+    }
+
+    @ViewBuilder
+    private var appearanceSection: some View {
+        Section("Appearance — all 24 colors, 22 styles unlocked") {
+            colorGrid
+            Picker("Card style", selection: $cardStyle) {
+                ForEach(RippleCatalog.CardStyle.animated) { style in
+                    Text("\(style.rawValue) ✨").tag(style.rawValue)
+                }
+                ForEach(RippleCatalog.CardStyle.classic) { style in
+                    Text(style.rawValue).tag(style.rawValue)
+                }
+            }
+        }
     }
 
     private var colorGrid: some View {

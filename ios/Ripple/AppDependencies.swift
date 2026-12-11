@@ -201,7 +201,7 @@ public final class RippleStore: ObservableObject {
             let steps = deps.stacking.upNext(
                 stack: stack, items: items, habitsById: habitsById, todayKey: todayKey
             )
-            upNextBanner = steps.first { !$0.isDone && $0.habitId != habit.id }
+            upNextBanner = steps
             if upNextBanner != nil { return }
         }
     }

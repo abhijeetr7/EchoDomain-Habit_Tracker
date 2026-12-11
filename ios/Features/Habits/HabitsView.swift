@@ -285,9 +285,9 @@ public struct HabitDetailView: View {
     private var stackCard: some View {
         let stacks = (try? context.fetch(FetchDescriptor<HabitStack>())) ?? []
         if let stack = stacks.first(where: { s in
-            let items = (try? context.fetch(
-                FetchDescriptor<HabitStackItem>(predicate: #Predicate { $0.stackId == s.id })
-            )) ?? []
+            let targetStackId = s.id
+            let fd = FetchDescriptor<HabitStackItem>(predicate: #Predicate<HabitStackItem> { $0.stackId == targetStackId })
+            let items = (try? context.fetch(fd)) ?? []
             return items.contains { $0.habitId == habit.id }
         }) {
             NavigationLink {

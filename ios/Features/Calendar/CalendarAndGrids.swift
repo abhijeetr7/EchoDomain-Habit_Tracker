@@ -47,7 +47,7 @@ public struct ContributionGridView: View {
             .fill(future ? Color.clear : (satisfied ? color : palette.separator))
             .frame(width: 14, height: 14)
             .overlay(
-                return RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: 4)
                     .strokeBorder(isToday ? palette.text : Color.clear, lineWidth: 1.2)
             )
             .onTapGesture {

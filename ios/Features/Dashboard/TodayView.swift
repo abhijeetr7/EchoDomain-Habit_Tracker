@@ -324,7 +324,7 @@ struct HabitCardView: View {
         .onAppear { isComplete = progress.isComplete }
     }
 
-    private var todayProgress: (done: Int, total: Int) {
+    private var todayProgress: GoalProgress {
         container.deps.goals.progress(
             habit: habit, goalType: .daily, logs: habit.logs
         )
