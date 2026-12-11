@@ -104,7 +104,7 @@ public final class ReminderSuggestionEngine {
         let sum = samples.reduce(0.0) { acc, s in
             let diff = abs(s.value - center)
             let circular = min(diff, 1440 - diff)
-            return acc + circular * s.weight
+            return acc + Double(circular) * s.weight
         }
         return totalWeight == 0 ? 720 : sum / totalWeight
     }

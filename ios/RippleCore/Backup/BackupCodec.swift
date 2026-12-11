@@ -167,9 +167,9 @@ public final class BackupCodec {
 
         var out = Data()
         out.append(Self.magic)
-        out.append(UInt16(Self.formatVersion).bigEndianBytes)
-        out.append(UInt16(header.encrypted ? 1 : 0).bigEndianBytes)
-        out.append(UInt32(headerData.count).bigEndianBytes)
+        out.append(contentsOf: UInt16(Self.formatVersion).bigEndianBytes)
+        out.append(contentsOf: UInt16(header.encrypted ? 1 : 0).bigEndianBytes)
+        out.append(contentsOf: UInt32(headerData.count).bigEndianBytes)
         out.append(headerData)
         out.append(payload)
         return out
@@ -184,7 +184,8 @@ public final class BackupCodec {
     }
 
     /// Reads only the header + manifest for restore preview (spec §7.1).
-    public func peek(_ data: Data) throws -> Peek {
+    public func peek(_ inputData: Data) throws -> Peek {
+        var data = inputData
         var cursor = 0
         guard data.count > 12, data.prefix(4) == Self.magic else { throw BackupError.badMagic }
         cursor = 4
@@ -202,9 +203,10 @@ public final class BackupCodec {
     }
 
     public func restore(
-        _ data: Data,
+        _ inputData: Data,
         passphrase: String?
     ) throws -> (body: BackupBody, manifest: BackupManifest) {
+        var data = inputData
         // header layout: magic(4) version(2) flags(2) headerLen(4) header...
         var cursor = 0
         guard data.count > 12, data.prefix(4) == Self.magic else { throw BackupError.badMagic }
@@ -315,80 +317,21 @@ private enum Argon2Service {
     }
 }
 
-private enum Argon2Service {
-    static func argon2id(
-        password: [UInt8],
-        salt: [UInt8],
-        iterations: UInt32,
-        memoryKiB: UInt32,
-        parallelism: UInt32,
-        outputLength: UInt32
-    ) throws -> Result<[UInt8], Error> {
-        var derived = [UInt8](repeating: 0, count: Int(outputLength))
-        let passString = String(bytes: password, encoding: .utf8) ?? ""
-        let rounds = max(UInt32(100_000), iterations * 25_000)
-        let status = CCKeyDerivationPBKDF(
-            CCPBKDFAlgorithm(kCCPBKDF2),
-            passString,
-            passString.utf8.count,
-            salt,
-            salt.count,
-            CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256),
-            rounds,
-            &derived,
-            derived.count
-        )
-        guard status == kCCSuccess else {
-            return .failure(BackupError.validationFailed("KDF failed with status \(status)"))
-        }
-        return .success(derived)
-    }
-}
-
-private enum Argon2Service {
-    static func argon2id(
-        password: [UInt8],
-        salt: [UInt8],
-        iterations: UInt32,
-        memoryKiB: UInt32,
-        parallelism: UInt32,
-        outputLength: UInt32
-    ) throws -> Result<[UInt8], Error> {
-        var derived = [UInt8](repeating: 0, count: Int(outputLength))
-        let passString = String(bytes: password, encoding: .utf8) ?? ""
-        let rounds = max(UInt32(100_000), iterations * 25_000)
-        let status = CCKeyDerivationPBKDF(
-            CCPBKDFAlgorithm(kCCPBKDF2),
-            passString,
-            passString.utf8.count,
-            salt,
-            salt.count,
-            CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256),
-            rounds,
-            &derived,
-            derived.count
-        )
-        guard status == kCCSuccess else {
-            return .failure(BackupError.validationFailed("KDF failed with status \(status)"))
-        }
-        return .success(derived)
-    }
-}
-
 public enum BackupKeyDerivation {
     /// Argon2id via the bundled Rust/Swift library. Parameters are serialized
     /// in the header so Android derives the identical key.
     public static func derive(
         passphrase: String, saltB64: String, params: BackupHeader.KDFParams
     ) throws -> Data {
-        try Argon2Service.argon2id(
+        let result = try Argon2Service.argon2id(
             password: Array(passphrase.utf8),
-            salt: Array(Data(base64Encoded: saltB64)!),
+            salt: Array(Data(base64Encoded: saltB64) ?? Data()),
             iterations: UInt32(params.iterations),
             memoryKiB: UInt32(params.memoryKiB),
             parallelism: UInt32(params.parallelism),
             outputLength: UInt32(params.outputLength)
-        ).map { Data($0) }
+        )
+        return Data(try result.get())
     }
 }
 

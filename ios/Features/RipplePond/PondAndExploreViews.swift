@@ -403,9 +403,7 @@ struct CountdownRing: View {
         }
         return max(0, endsAt.timeIntervalSince(now) - pauseAccumulated)
     }
-
-    var body: some View {
-        let total = max(remaining, 1)
+    public var body: some View {
         ZStack {
             Circle().stroke(palette.separator, lineWidth: 10)
             Circle()
@@ -422,7 +420,6 @@ struct CountdownRing: View {
         .onAppear(perform: tick)
         .onChange(of: now) { _ in tick() }
         .accessibilityLabel("Focus countdown \(timeString(remaining))")
-        _ = total
     }
 
     private func tick() {
@@ -523,7 +520,7 @@ public struct StackEditorView: View {
 
     private func reload() {
         items = (try? context.fetch(
-            FetchDescriptor<HabitStackItem>(predicate: #Predicate { $0.stackId == stack.id })
+{ let targetId = stack.id; return FetchDescriptor<HabitStackItem>(predicate: #Predicate<HabitStackItem> { $0.stackId == targetId }) }()
         )) ?? []
     }
 }
@@ -537,8 +534,7 @@ struct AchievementCelebrationView: View {
     let unlock: AchievementUnlock
     let dismiss: () -> Void
     @State private var confetti = 0
-
-    var body: some View {
+    public var body: some View {
         ZStack {
             Color.black.opacity(0.55).ignoresSafeArea().onTapGesture(perform: dismiss)
 
@@ -599,8 +595,7 @@ public struct SoftFocusScreen: View {
     private var theme: LockThemeRecord? {
         RippleCatalog.lockThemes.first { $0.name == active.themeName }
     }
-
-    var body: some View {
+    public var body: some View {
         ZStack {
             LinearGradient(
                 colors: [

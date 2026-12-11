@@ -54,6 +54,7 @@ public final class DependencyContainer: ObservableObject {
     }
 
     public var mainContext: ModelContext { modelContainer.mainContext }
+    public var deps: DependencyContainer { self }
 }
 
 // MARK: - User settings (UserDefaults-backed, backup-included via PreferencesWire)
@@ -191,8 +192,9 @@ public final class RippleStore: ObservableObject {
 
         for stack in stacks {
             let items = ((try? deps.mainContext.fetch(
-                FetchDescriptor<HabitStackItem>(
-                    predicate: #Predicate { $0.stackId == stack.id }
+                let targetStackId = stack.id
+                let fd = FetchDescriptor<HabitStackItem>(
+                    predicate: #Predicate<HabitStackItem> { $0.stackId == targetStackId }
                 )
             )) ?? []).sorted { $0.position < $1.position }
 
@@ -233,7 +235,7 @@ public final class RippleStore: ObservableObject {
         }
 
         metrics.totalMoods = (try? deps.mainContext.fetch(FetchDescriptor<MoodEntry>()))?.count ?? 0
-        metrics.focusSessions = (try? deps.mainContext.fetch(
+        metrics.totalFocusSessions = (try? deps.mainContext.fetch(
             FetchDescriptor<FocusSession>(predicate: #Predicate { $0.completed == true })
         ))?.count ?? 0
         metrics.freezesEarned = (try? deps.mainContext.fetch(

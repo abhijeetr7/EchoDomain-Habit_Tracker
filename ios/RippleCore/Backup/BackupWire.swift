@@ -9,6 +9,7 @@
 // so a timezone change never moves historical check-ins (spec §4.3).
 
 import Foundation
+import SwiftData
 
 public struct HabitRecord: Codable, Equatable {
     public var id: UUID

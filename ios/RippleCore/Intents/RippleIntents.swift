@@ -98,16 +98,19 @@ public struct HabitEntity: AppEntity {
     public struct HabitEntityView: EntityStringQuery {
         public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Habit"
         public init() {}
+        @MainActor
         public func entities(for identifiers: [UUID]) async throws -> [HabitEntity] {
             identifiers.compactMap { id in
                 AppEntityBridge.habit(id: id).map { HabitEntity(id: id, name: $0.name, icon: $0.icon) }
             }
         }
+        @MainActor
         public func entities(matching string: String) async throws -> [HabitEntity] {
             AppEntityBridge.allHabits()
                 .filter { $0.name.localizedCaseInsensitiveContains(string) }
                 .map { HabitEntity(id: $0.id, name: $0.name, icon: $0.icon) }
         }
+        @MainActor
         public func suggestedEntities() async throws -> [HabitEntity] {
             AppEntityBridge.allHabits()
                 .map { HabitEntity(id: $0.id, name: $0.name, icon: $0.icon) }
@@ -235,6 +238,8 @@ public struct OpenTodayIntent: AppIntent {
     public static let title: LocalizedStringResource = "Open Ripple"
     public static let description = IntentDescription("Opens Ripple on the Today dashboard.")
     public static let openAppWhenRun = true
+
+    public init() {}
 
     @MainActor
     public func perform() async throws -> some IntentResult {

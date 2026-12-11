@@ -52,7 +52,7 @@ public final class KeychainTokenStore: TokenStore {
             kSecAttrService as String: service,
             kSecAttrAccount as String: account,
         ]
-        let data = try JSONEncoder().encode(["token": token, "expiry": expiry.timeIntervalSince1970])
+        let data = try JSONSerialization.data(withJSONObject: ["token": token, "expiry": expiry.timeIntervalSince1970])
         let attrs: [String: Any] = [kSecValueData as String: data]
         let status = SecItemCopyMatching(query as CFDictionary, nil)
         if status == errSecItemNotFound {
@@ -76,7 +76,7 @@ public final class KeychainTokenStore: TokenStore {
               let data = out as? Data,
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let token = json["token"] as? String
-        else { return nil }
+        else { return nil as (id: String, createdAt: Date, sizeBytes: Int)? }
         return token
     }
 
@@ -109,7 +109,7 @@ public final class DriveBackupDestination: BackupDestination {
     }
 
     private var authHeader: [String: String]? {
-        guard let token = tokenStore.accessToken() else { return nil }
+        guard let token = tokenStore.accessToken() else { return nil as (id: String, createdAt: Date, sizeBytes: Int)? }
         return ["Authorization": "Bearer \(token)"]
     }
 
@@ -131,7 +131,7 @@ public final class DriveBackupDestination: BackupDestination {
 
         var body = Data()
         body.append("--\(boundary)\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n")
-        body("{\"name\": \"\(filename)\", \"parents\": [\"\(config.appDataFolder)\"]}")
+        body.append("{\"name\": \"\(filename)\", \"parents\": [\"\(config.appDataFolder)\"]}")
         body.append("\r\n--\(boundary)\r\nContent-Type: application/octet-stream\r\n\r\n")
         body.append(data)
         body.append("\r\n--\(boundary)--\r\n")
@@ -160,7 +160,7 @@ public final class DriveBackupDestination: BackupDestination {
 
     public func list() async throws -> [(id: String, createdAt: Date, sizeBytes: Int)] {
         guard let headers = authHeader else { throw DriveError.notAuthorized }
-        var components = URLComponents(url: api("drive/v3/files"), resolvingQueryAgainstBaseURL: false)!
+        var components = URLComponents(url: api("drive/v3/files"), resolvingAgainstBaseURL: false)!
         components.queryItems = [
             URLQueryItem(name: "spaces", value: config.appDataFolder),
             URLQueryItem(name: "fields", value: "files(id,name,size,createdTime)"),
@@ -180,7 +180,7 @@ public final class DriveBackupDestination: BackupDestination {
             guard let id = file["id"] as? String,
                   let created = file["createdTime"] as? String,
                   let date = formatter.date(from: created)
-            else { return nil }
+            else { return nil as (id: String, createdAt: Date, sizeBytes: Int)? }
             let size = Int(file["size"] as? String ?? "0") ?? 0
             return (id, date, size)
         }
@@ -221,5 +221,4 @@ public final class DriveBackupDestination: BackupDestination {
 
 private extension Data {
     mutating func append(_ string: String) { append(Data(string.utf8)) }
-    mutating func append(_ json: String) { append(Data(json.utf8)) }
 }

@@ -28,7 +28,7 @@ struct HabitEditorView: View {
     @State private var weekdays: Set<Int> = []
     @State private var restDays: Set<Int> = []
     @State private var starred = false
-    @State private var reminderTime = Calendar.current.dateBySettingHour(9, minute: 0, second: 0, of: Date()) ?? Date()
+    @State private var reminderTime = Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: Date()) ?? Date()
     @State private var reminderEnabled = false
 
     var body: some View {

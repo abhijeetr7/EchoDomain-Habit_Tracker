@@ -271,6 +271,35 @@ public enum RippleCatalog {
 
 // MARK: - Habit creation from challenge (spec §13: challenges auto-create habits)
 
+public struct HabitSpec {
+    public struct GoalSpec {
+        public let goalType: GoalType
+        public let target: Double
+        public let unit: String
+        public init(goalType: GoalType, target: Double, unit: String) {
+            self.goalType = goalType
+            self.target = target
+            self.unit = unit
+        }
+    }
+    public let name: String
+    public let icon: String
+    public let colorKey: String
+    public let cardStyle: String
+    public let goal: GoalSpec
+    public let startDate: Date
+    public let endDate: Date?
+    public init(name: String, icon: String, colorKey: String, cardStyle: String, goal: GoalSpec, startDate: Date, endDate: Date?) {
+        self.name = name
+        self.icon = icon
+        self.colorKey = colorKey
+        self.cardStyle = cardStyle
+        self.goal = goal
+        self.startDate = startDate
+        self.endDate = endDate
+    }
+}
+
 public extension ChallengeRecord {
     /// Builds a fully configured habit from the challenge template, with a
     /// schedule covering the challenge duration and the target goal.

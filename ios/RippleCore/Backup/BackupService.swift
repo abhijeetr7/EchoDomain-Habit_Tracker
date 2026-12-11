@@ -48,7 +48,7 @@ public final class LocalFileDestination: BackupDestination {
     }
 
     public func latest() async throws -> (id: String, data: Data)? {
-        let files = try list().sorted { $0.createdAt > $1.createdAt }
+        let files = try await list().sorted { $0.createdAt > $1.createdAt }
         guard let newest = files.first else { return nil }
         let url = directory.appendingPathComponent(newest.id)
         return (newest.id, try Data(contentsOf: url))
@@ -56,7 +56,7 @@ public final class LocalFileDestination: BackupDestination {
 
     public func list() async throws -> [(id: String, createdAt: Date, sizeBytes: Int)] {
         let urls = try FileManager.default.contentsOfDirectory(
-            at: directory, includingPropertiesKeysForKeys: [.contentModificationDateKey, .fileSizeKey]
+            at: directory, includingPropertiesForKeys: [.contentModificationDateKey, .fileSizeKey]
         )
         return urls.filter { $0.pathExtension == "ripplebackup" }.map { url in
             let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?
@@ -134,11 +134,11 @@ public final class BackupService {
         destination: LocalFileDestination,
         context: ModelContext,
         appVersion: String = "1.0.0"
-    ) throws -> ExportOutcome {
+    ) async throws -> ExportOutcome {
         let outcome = try exportBackup(
             body: body, passphrase: passphrase, appVersion: appVersion
         )
-        _ = try destination.upload(outcome.data, filename: outcome.filename)
+        _ = try await destination.upload(outcome.data, filename: outcome.filename)
         try recordHistory(outcome, destination: destination.name, context: context)
         return outcome
     }

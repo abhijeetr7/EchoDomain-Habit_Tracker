@@ -229,7 +229,7 @@ public struct SettingsView: View {
             moods: (try? context.fetch(FetchDescriptor<MoodEntry>())) ?? [],
             achievements: (try? context.fetch(FetchDescriptor<UserAchievement>())) ?? [],
             challenges: (try? context.fetch(FetchDescriptor<UserChallenge>())) ?? [],
-            pond: (try? context.fetch(FetchDescriptor<PondState>().limit(1)))?.first,
+            pond: { var fd = FetchDescriptor<PondState>(); fd.fetchLimit = 1; return (try? context.fetch(fd))?.first }(),
             preferences: container.settings.preferencesWire
         )
     }
@@ -246,8 +246,8 @@ public struct FocusLockConfigView: View {
 
     @State private var rules: [FocusRule] = []
     @State private var name = "Evening focus"
-    @State private var start = Calendar.current.dateBySettingHour(20, minute: 0, second: 0, of: Date()) ?? Date()
-    @State private var end = Calendar.current.dateBySettingHour(21, minute: 0, second: 0, of: Date()) ?? Date()
+    @State private var start = Calendar.current.date(bySettingHour: 20, minute: 0, second: 0, of: Date()) ?? Date()
+    @State private var end = Calendar.current.date(bySettingHour: 21, minute: 0, second: 0, of: Date()) ?? Date()
     @State private var themeName = "Still Water"
 
     public var body: some View {

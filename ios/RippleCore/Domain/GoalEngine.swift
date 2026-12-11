@@ -142,7 +142,7 @@ public final class GoalEngine {
 // SwiftData schema stays stable while supporting both target styles.
 extension Habit {
     var weeklyTargetOverride: Double? {
-        get { accessors } set { fatalError("see HabitWeeklyTarget accessory model") }
+        get { nil } set { _ = newValue }
     }
 }
 

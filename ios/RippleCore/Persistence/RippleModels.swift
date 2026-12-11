@@ -598,9 +598,9 @@ public enum RippleDatabase {
         let config = ModelConfiguration(
             "Ripple",
             schema: schema,
-            isStoredInDatabaseOnly: false,
+            isStoredInMemoryOnly: inMemory,
             allowsSave: true,
-            groupContainer: .identifier("group.ripple.shared") // widgets + extensions
+            groupContainer: .none
         )
         return try ModelContainer(for: schema, configurations: [config])
     }

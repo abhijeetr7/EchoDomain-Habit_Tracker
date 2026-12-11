@@ -222,7 +222,7 @@ public struct AchievementsScreen: View {
             habits: habits, schedulesById: schedules, windowDays: 365
         )
         metrics.totalMoods = (try? context.fetch(FetchDescriptor<MoodEntry>()))?.count ?? 0
-        metrics.focusSessions = (try? context.fetch(
+        metrics.totalFocusSessions = (try? context.fetch(
             FetchDescriptor<FocusSession>(predicate: #Predicate { $0.completed == true })
         ))?.count ?? 0
         return metrics

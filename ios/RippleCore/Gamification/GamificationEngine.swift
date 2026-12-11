@@ -121,7 +121,7 @@ public final class GamificationEngine {
             return metrics.nightOwlCheckIns
         // Focus
         case let code where code.hasPrefix("FO_FOCUS_"):
-            return metrics.focusSessions
+            return metrics.totalFocusSessions
         // Goal Completion
         case let code where code.hasPrefix("GC_GOALS_"):
             return metrics.dailyTargetHits

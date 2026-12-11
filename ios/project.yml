@@ -40,7 +40,7 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         GENERATE_INFOPLIST_FILE: YES
-        SWIFT_ACTIVE_COMPILATION_CONDITIONS: WELBEING_NATIVE
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: SOFTFOCUS
         OTHER_LDFLAGS: "-ObjC"
         INFOPLIST_KEY_NSUserNotificationsUsageDescription: >-
           Ripple sends optional local reminders for your habits. Nothing leaves your device.
