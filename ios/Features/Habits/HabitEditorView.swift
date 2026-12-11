@@ -57,7 +57,7 @@ struct HabitEditorView: View {
     private var goalSection: some View {
         Section("Goal") {
             Picker("Goal", selection: $goalType) {
-                ForEach(GoalType.allCases, id: \.self) { Text($0.rawValue.capitalized).tag($0.rawValue) }
+                ForEach([GoalType.none, .daily, .weekly, .monthly], id: \.self) { Text($0.rawValue.capitalized).tag($0.rawValue) }
             }
             if goalType != GoalType.none.rawValue {
                 Picker("Type", selection: $goalKind) {
